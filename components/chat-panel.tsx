@@ -6,6 +6,7 @@ import { RiArrowDownLine, RiTrophyFill } from "@remixicon/react"
 import { NeuInput } from "@/components/neu-input"
 import { DEBATERS, FIGHTERS, MEDIATOR, type Fighter } from "@/lib/fighters"
 import { MISTRAL_END, MISTRAL_PASS } from "@/lib/mistral-personality"
+import { streamReply, type ChatMessage } from "@/lib/stream-reply"
 
 type Speaker = "user" | Fighter
 
@@ -40,7 +41,7 @@ function label(fighter: Fighter) {
  * Convierte el historial al punto de vista de una IA:
  * sus mensajes son "assistant"; los del moderador y del resto, "user".
  */
-function toHistory(messages: Message[], self: Fighter) {
+function toHistory(messages: Message[], self: Fighter): ChatMessage[] {
   return messages
     .filter((m) => !m.error && m.content)
     .map((m) => {
@@ -105,28 +106,14 @@ export function ChatPanel() {
 
     let content = ""
     try {
-      const res = await fetch(FIGHTERS[fighter].endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: toHistory(history, fighter), mode }),
-        signal: abort,
-      })
-
-      if (!res.ok || !res.body) {
-        const data = await res.json().catch(() => null)
-        throw new Error(
-          [data?.error ?? `Error ${res.status}`, data?.detail]
-            .filter(Boolean)
-            .join(": ")
-        )
-      }
-
-      const reader = res.body.getReader()
-      const decoder = new TextDecoder()
-      while (true) {
-        const { done, value } = await reader.read()
-        if (done) break
-        content += decoder.decode(value, { stream: true })
+      const chunks = streamReply(
+        FIGHTERS[fighter].provider,
+        toHistory(history, fighter),
+        abort,
+        { mode }
+      )
+      for await (const chunk of chunks) {
+        content += chunk
         // Mientras la mediadora podría estar escribiendo una señal, no se muestra nada.
         if (mode === "mediate" && isSignal(content)) continue
         update({ content })

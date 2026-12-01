@@ -44,8 +44,10 @@ cp .env.example .env.local
 | `OPENAI_MODEL`    | Modelo de ChatGPT              | `gpt-4o-mini`            |
 | `MISTRAL_API_KEY` | Clave de Mistral (obligatoria) | —                        |
 | `MISTRAL_MODEL`   | Modelo de Mistral              | `mistral-small-latest`   |
-| `OLLAMA_URL`      | Dirección de Ollama            | `http://localhost:11434` |
-| `OLLAMA_MODEL`    | Modelo de DeepSeek en Ollama   | `deepseek-r1:8b`         |
+| `NEXT_PUBLIC_OLLAMA_URL`   | Dirección de Ollama (la usa el navegador) | `http://localhost:11434` |
+| `NEXT_PUBLIC_OLLAMA_MODEL` | Modelo de DeepSeek en Ollama   | `deepseek-r1:8b`         |
+
+> DeepSeek se llama **desde el navegador** directamente a Ollama. Si usas la app desplegada (p. ej. en Vercel), arranca Ollama con `OLLAMA_ORIGINS` incluyendo el dominio de tu web.
 
 ## Uso
 
