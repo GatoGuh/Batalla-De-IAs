@@ -127,3 +127,86 @@
     @apply font-sans;
     }
 }
+/* ── Neumorphism ─────────────────────────────────────────── */
+:root {
+  --neu-bg: #e6e9ef;
+  --neu-light: #ffffff;
+  --neu-dark: #b8bec9;
+  --neu-text: #3c4454;
+  --neu-muted: #8a93a3;
+}
+
+.dark {
+  --neu-bg: #23262d;
+  --neu-light: #2f333c;
+  --neu-dark: #15171b;
+  --neu-text: #d7dce5;
+  --neu-muted: #7d8595;
+}
+
+@utility neu-raised {
+  background: var(--neu-bg);
+  box-shadow:
+    10px 10px 22px var(--neu-dark),
+    -10px -10px 22px var(--neu-light);
+}
+
+@utility neu-raised-sm {
+  background: var(--neu-bg);
+  box-shadow:
+    4px 4px 8px var(--neu-dark),
+    -4px -4px 8px var(--neu-light);
+}
+
+@utility neu-inset {
+  background: var(--neu-bg);
+  box-shadow:
+    inset 5px 5px 10px var(--neu-dark),
+    inset -5px -5px 10px var(--neu-light);
+}
+
+@utility neu-inset-sm {
+  background: var(--neu-bg);
+  box-shadow:
+    inset 3px 3px 6px var(--neu-dark),
+    inset -3px -3px 6px var(--neu-light);
+}
+
+/* Scrollbar neumórfica: carril hundido y "pastilla" en relieve */
+@layer components {
+  .neu-scroll {
+    scrollbar-gutter: stable;
+  }
+
+  .neu-scroll::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .neu-scroll::-webkit-scrollbar-track {
+    margin-block: 18px;
+    border-radius: 9999px;
+    background: var(--neu-bg);
+    box-shadow:
+      inset 2px 2px 4px var(--neu-dark),
+      inset -2px -2px 4px var(--neu-light);
+  }
+
+  .neu-scroll::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: linear-gradient(145deg, var(--neu-light), var(--neu-dark))
+      padding-box;
+  }
+
+  .neu-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--neu-muted) padding-box;
+  }
+
+  /* Firefox no admite sombras en la barra: se usan los colores del tema */
+  @supports not selector(::-webkit-scrollbar) {
+    .neu-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--neu-muted) transparent;
+    }
+  }
+}

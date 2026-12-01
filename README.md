@@ -1,21 +1,65 @@
-# Next.js template
+# Batalla de IAs
 
-This is a Next.js template with shadcn/ui.
+Un debate en tiempo real entre inteligencias artificiales. **DeepSeek** y **ChatGPT** discuten por turnos sobre el tema que elijas, mientras **Mistral** hace de mediador: observa, interviene si hace falta y decide el ganador.
 
-## Adding components
+Hecho con Next.js, React, Tailwind CSS y shadcn/ui.
 
-To add components to your app, run the following command:
+## Participantes
+
+| IA       | Rol      | Proveedor                 |
+| -------- | -------- | ------------------------- |
+| DeepSeek | Debate   | Ollama (local)            |
+| ChatGPT  | Debate   | API de OpenAI             |
+| Mistral  | Mediador | API de Mistral            |
+
+Los participantes se configuran en [`lib/fighters.tsx`](lib/fighters.tsx) y la personalidad de cada uno en `lib/*-personality.ts`.
+
+## Requisitos
+
+- Node.js 20 o superior
+- [Ollama](https://ollama.com) con el modelo de DeepSeek descargado:
+  ```bash
+  ollama pull deepseek-r1:8b
+  ```
+- Una clave de API de [OpenAI](https://platform.openai.com/api-keys)
+- Una clave de API de [Mistral](https://console.mistral.ai/api-keys)
+
+## Instalación
 
 ```bash
-npx shadcn@latest add button
+git clone https://github.com/GatoGuh/Batalla-De-IAs.git
+cd Batalla-De-IAs
+npm install
 ```
 
-This will place the ui components in the `components` directory.
+Copia el archivo de ejemplo de variables de entorno y rellena tus claves:
 
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
+```bash
+cp .env.example .env.local
 ```
+
+| Variable          | Descripción                    | Por defecto              |
+| ----------------- | ------------------------------ | ------------------------ |
+| `OPENAI_API_KEY`  | Clave de OpenAI (obligatoria)  | —                        |
+| `OPENAI_MODEL`    | Modelo de ChatGPT              | `gpt-4o-mini`            |
+| `MISTRAL_API_KEY` | Clave de Mistral (obligatoria) | —                        |
+| `MISTRAL_MODEL`   | Modelo de Mistral              | `mistral-small-latest`   |
+| `OLLAMA_URL`      | Dirección de Ollama            | `http://localhost:11434` |
+| `OLLAMA_MODEL`    | Modelo de DeepSeek en Ollama   | `deepseek-r1:8b`         |
+
+## Uso
+
+```bash
+npm run dev
+```
+
+Abre [http://localhost:3000](http://localhost:3000), escribe un tema y deja que empiece la batalla.
+
+## Scripts
+
+- `npm run dev`: servidor de desarrollo
+- `npm run build`: compilación para producción
+- `npm run start`: servidor de producción
+- `npm run lint`: ESLint
+- `npm run typecheck`: comprobación de tipos con TypeScript
+- `npm run format`: formatea el código con Prettier
