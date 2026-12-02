@@ -1,18 +1,27 @@
 # Batalla de IAs
 
-Un debate en tiempo real entre inteligencias artificiales. **DeepSeek** y **ChatGPT** discuten por turnos sobre el tema que elijas, mientras **Mistral** hace de mediador: observa, interviene si hace falta y decide el ganador.
+Un debate en tiempo real entre inteligencias artificiales. **ChatGPT** y **Mistral** discuten por turnos sobre el tema que elijas, cada una con la personalidad que le asignes (Escéptica, Optimista, Provocadora, Pragmática o Agresiva), mientras **DeepSeek** hace de **moderadora**: interviene si hace falta y dicta la conclusión.
+
+Cada IA tiene un avatar [BoopFace](https://boopface.com) propio. Cada turno llega como JSON `{ "texto", "expresion" }`, donde `expresion` es uno de los 28 estados de BoopFace; la app lo valida (si falta o no existe, usa `idle`) y, al mostrar el turno, ejecuta `avatar.play(turno.expresion)` en el avatar de quien habla. Puedes recorrer los turnos adelante y atrás y las expresiones se vuelven a reproducir.
 
 Hecho con Next.js, React, Tailwind CSS y shadcn/ui.
 
 ## Participantes
 
-| IA       | Rol      | Proveedor                 |
-| -------- | -------- | ------------------------- |
-| DeepSeek | Debate   | Ollama (local)            |
-| ChatGPT  | Debate   | API de OpenAI             |
-| Mistral  | Mediador | API de Mistral            |
+| IA       | Rol         | Proveedor                        |
+| -------- | ----------- | -------------------------------- |
+| ChatGPT  | Debatiente  | API de OpenAI (vía servidor)     |
+| Mistral  | Debatiente  | API de Mistral (vía servidor)    |
+| DeepSeek | Moderadora  | Ollama (desde el navegador)      |
 
-Los participantes se configuran en [`lib/fighters.tsx`](lib/fighters.tsx) y la personalidad de cada uno en `lib/*-personality.ts`.
+- Participantes y avatares: [`lib/fighters.tsx`](lib/fighters.tsx)
+- Personalidades: [`lib/personalities.ts`](lib/personalities.ts)
+- Catálogo de las 28 expresiones y validación: [`lib/expressions.ts`](lib/expressions.ts)
+- Prompts: [`lib/prompts.ts`](lib/prompts.ts)
+
+## Modo de prueba
+
+En [`/prueba`](http://localhost:3000/prueba) (o `/?prueba`) hay un debate de ejemplo con un turno por cada una de las 28 expresiones, reproducido con la misma lógica que el debate real ([`lib/demo-debate.ts`](lib/demo-debate.ts)). También se llega desde el botón «Prueba · 28 expresiones».
 
 ## Requisitos
 

@@ -210,3 +210,20 @@
     }
   }
 }
+
+/*
+ * Con el fondo líquido activo, la tarjeta principal la dibuja el shader como
+ * un cristal que deforma el metal de detrás (con sus cantos y sombras
+ * neumórficas), así que la versión CSS se vuelve transparente. Las zonas
+ * hundidas de dentro (chat, input) pasan a ser translúcidas para que el
+ * cristal se vea a través de ellas, conservando sus sombras interiores.
+ * Sin WebGL, se queda la tarjeta neu-raised de siempre.
+ */
+[data-liquid="on"] [data-liquid-card] {
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-liquid="on"] [data-liquid-card] :is(.neu-inset, .neu-inset-sm) {
+  background: color-mix(in oklab, var(--neu-bg) 70%, transparent);
+}
